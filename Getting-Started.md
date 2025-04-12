@@ -29,3 +29,20 @@ git clone https://github.com/yourusername/openqstack.git
 cd openqstack
 pip install -e .
 
+
+## 3. First QEC Simulation
+
+This guide will walk you through your first quantum error correction (QEC) experiment using OpenQStack.
+
+You’ll run a full encode → error → syndrome → recovery → decode cycle using the 3-qubit bit-flip code.
+
+---
+
+## Step 1: Run the Demo
+
+Navigate to the `examples/` directory:
+
+```bash
+cd examples
+python openq_blink.py
+
