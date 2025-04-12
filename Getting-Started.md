@@ -27,9 +27,9 @@ You can install everything using pip and the provided `requirements.txt`.
 ```bash
 git clone https://github.com/yourusername/openqstack.git
 cd openqstack
-pip install -e
+pip install -e \\\
 
----
+
 
 
 ## 3. First QEC Simulation
@@ -38,7 +38,7 @@ This guide will walk you through your first quantum error correction (QEC) exper
 
 You’ll run a full encode → error → syndrome → recovery → decode cycle using the 3-qubit bit-flip code.
 
----
+
 
 ## Step 1: Run the Demo
 
