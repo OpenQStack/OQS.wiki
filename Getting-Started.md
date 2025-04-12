@@ -27,7 +27,7 @@ You can install everything using pip and the provided `requirements.txt`.
 ```bash
 git clone https://github.com/yourusername/openqstack.git
 cd openqstack
-pip install -e .
+pip install -e’''
 
 
 ## 3. First QEC Simulation
