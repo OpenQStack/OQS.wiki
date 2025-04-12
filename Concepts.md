@@ -284,3 +284,126 @@ plot_bloch(decoded)
 - [Syndrome and Recovery](./Syndrome-Recovery-Feedback)
 - [First QEC Simulation](../First-QEC-Simulation)
 
+# Surface Codes
+
+Surface codes are the leading architecture for scalable, fault-tolerant quantum computing. They combine local stabilizer measurements, high error thresholds, and 2D qubit layouts that match modern quantum hardware.
+
+This page introduces the key ideas behind surface codes and outlines how OpenQStack will support surface code simulation and visualization.
+
+---
+
+## What Is a Surface Code?
+
+A surface code encodes a logical qubit into a 2D grid of physical qubits. The code space is stabilized by a set of **commuting parity-check operators** (called *stabilizers*) that detect errors without collapsing the encoded information.
+
+Each stabilizer acts on 4 adjacent qubits (plaquettes), using:
+
+- **Z-type stabilizers** (detect X errors)
+- **X-type stabilizers** (detect Z errors)
+
+These checks are local and repeatable, allowing for error detection over time without disturbing the encoded quantum state.
+
+---
+
+## Why Surface Codes Matter
+
+- **Locality**: Only nearest-neighbor gates are needed
+- **Scalability**: Logical error rate decreases exponentially with code distance
+- **Hardware compatibility**: Maps directly onto 2D superconducting qubit arrays (e.g., IBM, Google)
+- **High threshold**: Error rates up to ~1% per gate can still be tolerated
+
+This is why nearly all fault-tolerant quantum computing blueprints (including Google's Sycamore and IBM's roadmap) rely on surface codes.
+
+---
+
+## Code Parameters
+
+A surface code is often described by its **code distance** `d`, which defines:
+
+- The number of physical qubits: roughly `d^2`
+- The number of correctable errors: `(d - 1) // 2`
+- The logical qubit's robustness against noise
+
+A `d=3` surface code can correct any single-qubit error and is the smallest nontrivial version used in experiments.
+
+---
+
+## Surface Code Layout
+
+A typical layout alternates:
+
+- **Data qubits**: hold the logical information
+- **Ancilla qubits**: used to measure stabilizers
+
+Example (simplified 5x5 grid):
+
+```
+ A   D   A   D   A
+ D   A   D   A   D
+ A   D   A   D   A
+ D   A   D   A   D
+ A   D   A   D   A
+```
+
+Where:
+- `D` = Data qubit
+- `A` = Ancilla for stabilizer measurements
+
+---
+
+## Surface Code Cycle
+
+A surface code operates in **rounds**:
+
+1. **Apply stabilizer circuits** to extract syndrome bits from ancillas
+2. **Record syndrome history**
+3. **Run a decoder** to interpret syndrome patterns
+4. **Apply corrections** if needed
+
+This cycle repeats continuously during computation to suppress accumulating errors.
+
+---
+
+## Surface Codes in OpenQStack (Preview)
+
+OpenQStack is designed to support a full surface code simulator.
+
+### Planned Components:
+
+- `SurfaceCode` class with lattice size, boundary types
+- Visualizer for live syndrome maps and stabilizer evolution
+- Support for custom decoders (e.g. Minimum Weight Perfect Matching)
+- Noise injection: circuit-level or phenomenological models
+- Benchmark mode: logical error rates vs. distance, rounds, and noise
+
+### Development Status:
+
+- Code scaffolding complete
+- Syndrome logic and visualization in progress
+- Decoders and time-series feedback integration
+
+You can follow development or contribute in the [`surface_code/`](../tree/main/openqstack/surface_code) module (coming soon).
+
+---
+
+## Learn More
+
+- [What is Quantum Error Correction?](./What-is-Quantum-Error-Correction)
+- [Syndrome and Recovery](./Syndrome-Recovery-Feedback)
+- [Noise Models in OpenQStack](./Noise-Models-in-OpenQStack)
+
+---
+
+## External References
+
+- Google AI, *"Quantum supremacy using a programmable superconducting processor"*, Nature (2019)
+- Daniel Gottesman, *"An Introduction to Quantum Error Correction and Fault-Tolerant Quantum Computation"*
+- Terhal, Barbara. *"Quantum Error Correction for Quantum Memories"*, Rev. Mod. Phys. 87 (2015)
+
+---
+
+## Contribute
+
+If you're interested in helping build the surface code module—or want to use it for teaching or research—please open an issue or contact the maintainers.
+
+We are building toward full stabilizer-based simulation, real-time syndrome animation, and visual decoders. Your input is welcome.
